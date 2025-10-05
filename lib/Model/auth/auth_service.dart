@@ -25,18 +25,19 @@ class AuthService {
       
       User? user = result.user;
 
-     if (user != null) {
-  try {
-    await _firestore.collection('users').doc(user.uid).set({
-      'email': email,
-      'name': name,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
-  } catch (e) {
-    print('Ошибка записи в Firestore: $e');
-    // Можно оповестить пользователя, если хотите.
-  }
-}
+//      if (user != null) {
+//   try {
+//     await _firestore.collection('users').doc(user.uid).set({
+//       'email': email,
+//       'name': name,
+//       'createdAt': FieldValue.serverTimestamp(),
+//       'password': password,
+//     });
+//   } catch (e) {
+//     print('Ошибка записи в Firestore: $e');
+//     // Можно оповестить пользователя, если хотите.
+//   }
+// }
       
       return user;
     } catch (e) {

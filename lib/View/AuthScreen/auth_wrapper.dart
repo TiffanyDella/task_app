@@ -13,7 +13,7 @@ class AuthWrapper extends StatelessWidget {
     if (authProvider.isLoggedIn) {
       return HomeScreen();
     } else {
-      return LoginScreen(); // или WelcomeScreen с выбором Вход/Регистрация
+      return LoginScreen();
     }
   }
 }

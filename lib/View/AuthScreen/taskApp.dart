@@ -19,6 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final user = Provider.of<AuthProvider>(context).currentUser;
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text('Мои блокноты'),
         backgroundColor: Colors.blue,
         actions: [

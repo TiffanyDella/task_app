@@ -121,16 +121,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () async {
                           if (_formKey.currentState!.validate()) {
                             setState(() => _isLoading = true);
-                            
                             final success = await authProvider.signIn(
                               _emailController.text.trim(),
                               _passwordController.text.trim(),
                             );
-                            
                             setState(() => _isLoading = false);
-                            
                             if (success) {
-                              // Автоматически перейдет на HomeScreen через AuthWrapper
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
