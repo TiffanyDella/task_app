@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'View/AuthScreen/auth_wrapper.dart';
 import 'View/AuthScreen/login_screen.dart';
 import 'View/AuthScreen/signup_screen.dart';
-import 'View/AuthScreen/taskApp.dart';
+import 'View/taskApp.dart';
 import 'ViewModel/auth/auth_provider.dart';
 
 void main() async {
