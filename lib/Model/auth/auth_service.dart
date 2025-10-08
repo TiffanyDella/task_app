@@ -1,9 +1,11 @@
+import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+// import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  // final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // Текущий пользователь
   User? get currentUser => _auth.currentUser;
@@ -35,10 +37,9 @@ class AuthService {
 //     });
 //   } catch (e) {
 //     print('Ошибка записи в Firestore: $e');
-//     // Можно оповестить пользователя, если хотите.
 //   }
 // }
-      
+
       return user;
     } catch (e) {
       print("Ошибка регистрации: $e");
@@ -55,7 +56,7 @@ class AuthService {
       );
       return result.user;
     } catch (e) {
-      print("Ошибка входа: $e");
+      printToConsole("Ошибка входа: $e");
       return null;
     }
   }

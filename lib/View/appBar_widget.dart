@@ -1,26 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 import '../ViewModel/auth/auth_provider.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
+  const AppBarWidget({super.key, required this.TitleText});
+  final String TitleText;
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
-  
   @override
   Widget build(BuildContext context) {
-    final user = Provider.of<AuthProvider>(context).currentUser;
-    return Scaffold(
-      appBar: AppBar(
+    return AppBar(
         automaticallyImplyLeading: false,
-        title: Text('Мои блокноты'),
+        title: Text(TitleText),
         backgroundColor: Colors.blue,
         actions: [
           // Простая кнопка выхода
@@ -30,12 +22,10 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: 'Выйти',
           ),
         ],
-      ),
-    );
+      );
   }
 
-  // Выход из аккаунта
-  void _logout(BuildContext context) async {
+   void _logout(BuildContext context) async {
     try {
       await Provider.of<AuthProvider>(context, listen: false).signOut();
     } catch (e) {
