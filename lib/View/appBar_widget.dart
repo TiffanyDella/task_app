@@ -4,8 +4,9 @@ import 'package:provider/provider.dart';
 import '../ViewModel/auth/auth_provider.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
-  const AppBarWidget({super.key, required this.TitleText});
+  const AppBarWidget({super.key, required this.TitleText, required this.ShowLogOut,});
   final String TitleText;
+  final bool ShowLogOut;
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
@@ -14,13 +15,15 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         automaticallyImplyLeading: false,
         title: Text(TitleText),
         backgroundColor: Colors.blue,
-        actions: [
-          // Простая кнопка выхода
-          IconButton(
+        
+        actions:  [
+          ShowLogOut?
+            IconButton(
             icon: Icon(Icons.logout),
             onPressed: () => _logout(context),
             tooltip: 'Выйти',
-          ),
+          ) : SizedBox.shrink(),
+          
         ],
       );
   }

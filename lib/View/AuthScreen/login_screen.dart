@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:task_app/View/AuthScreen/signup_screen.dart';
 
 import '../../ViewModel/auth/auth_provider.dart';
+import '../appBar_widget.dart';
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -20,10 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final authProvider = Provider.of<AuthProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Вход в блокнот'),
-        backgroundColor: Colors.blue[700],
-      ),
+      appBar: AppBarWidget(TitleText: 'Главная', ShowLogOut: false,),
       body: Padding(
         padding: EdgeInsets.all(24.0),
         child: Form(
@@ -156,7 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text('Нет аккаунта?'),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/signup');
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => SignUpScreen()));
                     },
                     child: Text('Зарегистрироваться'),
                   ),

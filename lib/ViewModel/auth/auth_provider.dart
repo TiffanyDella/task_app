@@ -4,7 +4,7 @@ import 'package:task_app/Model/auth/auth_service.dart';
 
 class AuthProvider with ChangeNotifier {
   final AuthService _authService = AuthService();
-  
+
   AuthProvider() {
     _authService.authStateChanges.listen((user) {
       notifyListeners();
@@ -15,7 +15,7 @@ class AuthProvider with ChangeNotifier {
   bool get isLoggedIn => currentUser != null;
 
   Future<bool> signUp(String email, String password, String name) async {
-    final user = await _authService.signUpWithEmail(email, password, name);
+    final user = await _authService.signUpWithEmail(email, password, name );
     notifyListeners();
     return user != null;
   }

@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:task_app/View/Home/HomeScreen.dart';
 import 'package:task_app/View/Settings/SettingsScreen.dart';
 
+import 'MakePad/makePad_screen.dart';
+
 
 
 
@@ -19,10 +21,12 @@ class _TaskAppState extends State<TaskApp> {
 
   static final List<Widget> _pages = [
     HomeScreen(),
+    MakePadScreen(),
     SettingsScreen(),
   ];
 
-    void dispose() {
+    @override
+  void dispose() {
     _pageController.dispose();
     super.dispose();
   }
@@ -64,7 +68,7 @@ class _TaskAppState extends State<TaskApp> {
           unselectedItemColor: Colors.grey,
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: "Главная"),
-            BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: "Расписание"),
+            BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: "Создать"),
             BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Настройки"),
           ],
         ),

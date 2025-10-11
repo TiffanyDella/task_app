@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:task_app/View/appBar_widget.dart';
 
 import '../../ViewModel/auth/auth_provider.dart';
 
 class SignUpScreen extends StatefulWidget {
+  const SignUpScreen({super.key});
+
   @override
-  _SignUpScreenState createState() => _SignUpScreenState();
+  State<SignUpScreen> createState() => _SignUpScreenState();
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
@@ -21,7 +24,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final authProvider = Provider.of<AuthProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text('Регистрация')),
+      appBar: AppBarWidget(TitleText: 'Регистрация', ShowLogOut: false),
       body: Padding(
         padding: EdgeInsets.all(16.0),
         child: Form(
@@ -90,39 +93,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
               _isLoading
                   ? CircularProgressIndicator()
                   : ElevatedButton(
-                      onPressed: () async {
-                        if (_formKey.currentState!.validate()) {
-                          setState(() {
-                            _isLoading = true;
-                            _errorMessage = null;
-                          });
-                          
-                          try {
-                            final success = await authProvider.signUp(
-                              _emailController.text.trim(),
-                              _passwordController.text.trim(),
-                              _nameController.text.trim(),
-                            );
-                            
-                            setState(() => _isLoading = false);
-                            
-                            if (success) {
-                              Navigator.pushReplacementNamed(context, '/');
-                            } else {
-                              setState(() {
-                                _errorMessage = 'Ошибка регистрации. Возможно: Email уже зарегистрирован или некорректный пароль.';
-                              });
-                            }
-                          } catch (e) {
-                            setState(() {
-                              _isLoading = false;
-                              _errorMessage = 'Ошибка: ' + e.toString();
-                            });
-                          }
-                        }
-                      },
-                      child: Text('Зарегистрироваться'),
-                    ),
+                onPressed: () async {
+                  if (_formKey.currentState!.validate()) {
+                    setState(() {
+                      _isLoading = true;
+                      _errorMessage = null;
+                    });
+
+                    try {
+                      final success = await authProvider.signUp(
+                        _emailController.text.trim(),
+                        _passwordController.text.trim(),
+                        _nameController.text.trim(),
+                      );
+
+                      setState(() => _isLoading = false);
+
+                      if (success) {
+                        Navigator.pushReplacementNamed(context, '/');
+                      } else {
+                        setState(() {
+                          _errorMessage = 'Ошибка регистрации. Возможно: Email уже зарегистрирован или некорректный пароль.';
+                        });
+                      }
+                    } catch (e) {
+                      setState(() {
+                        _isLoading = false;
+                        _errorMessage = 'Ошибка: ' + e.toString();
+                      });
+                    }
+                  }
+                },
+                child: Text('Зарегистрироваться'),
+              ),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, '/login');
